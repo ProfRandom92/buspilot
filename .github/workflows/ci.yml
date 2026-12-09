@@ -1,0 +1,14 @@
+name: BusPilot CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js && node --check sw.js && node --check api/transit.js
+      - run: node --test test.js integration.test.js
