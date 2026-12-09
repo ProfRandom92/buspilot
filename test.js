@@ -20,3 +20,8 @@ test('favorite adds route',()=>a.equal(c.toggleFavorite([],{from:'a',fromName:'A
 test('countdown no negative minutes',()=>a.equal(c.countdown(1,2),0));
 test('countdown rounds up',()=>a.equal(c.countdown(61000,0),2));
 test('expired or offline live data is invalid',()=>{a.equal(c.fresh(100,120101,true),false);a.equal(c.fresh(100,101,false),false);a.equal(c.fresh(100,101,true),true)});
+
+test('precision seven geometry decodes exact longitude and latitude',()=>{function encode(points){let prev=[0,0],out='';for(const p of points){for(let i=0;i<2;i++){let x=Math.round(p[i]*1e7),v=(x-prev[i])*2;prev[i]=x;if(v<0)v=-v-1;while(v>=32){out+=String.fromCharCode((v%32)+95);v=Math.floor(v/32)}out+=String.fromCharCode(v+63)}}return out}const points=[[49.80243,8.590266],[49.8101,8.598482]];a.deepEqual(c.decodePolyline({points:encode(points),precision:7}),points.map(p=>[p[1],p[0]]))});
+test('route geometry rejects implausible endpoints',()=>a.equal(c.legPath({from:{lat:49,lon:8},to:{lat:50,lon:9},legGeometry:{points:'??_ibE?_ibE_ibE',precision:5}}).kind,'approximate'));
+test('missing coordinates do not invent a route',()=>a.equal(c.legPath({}).kind,'unavailable'));
+test('past departures hidden, upcoming cancellations retained',()=>a.deepEqual(c.upcoming([{time:1},{time:5,cancel:true},{time:3}],2).map(x=>x.time),[3,5]));
