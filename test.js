@@ -5,3 +5,10 @@ test('distance weighted bend',()=>{const p=c.interpolate([[0,0],[0,1],[2,1]],0.5
 test('zero length segments',()=>a.deepEqual(c.interpolate([[1,2],[1,2]],0.5),[1,2]));
 test('polyline position follows bend',()=>{const p=c.estimate({...s,polyline:'??_ibE?_ibE_ibE'},Date.parse('2026-12-09T17:05:00Z'));a.ok(Number.isFinite(p[0]));a.ok(p[1]>=1)});
 test('invalid polyline fallback',()=>a.deepEqual(c.estimate({...s,polyline:'_'},Date.parse('2026-12-09T17:05:00Z')),[8.5,49.5]));
+
+test('route retains intermediate stops and transfer count',()=>{const r=c.routes({itineraries:[{transfers:1,legs:[{mode:'BUS',intermediateStops:[{name:'A'}]},{mode:'BUS'}]}]});a.equal(r[0].transfers,1);a.equal(r[0].legs[0].intermediateStops[0].name,'A')});
+test('route excludes cancelled journeys',()=>a.equal(c.routes({itineraries:[{legs:[{cancelled:true}]}]}).length,0));
+test('route retains walking alternative',()=>a.equal(c.routes({direct:[{legs:[{mode:'WALK'}]}]}).length,1));
+test('route tolerates empty response',()=>a.deepEqual(c.routes({}),[]));
+test('route invalid times remain unknown',()=>a.equal(c.routeDelay({realTime:true,endTime:'bad'}),null));
+test('route arrival delay',()=>a.equal(c.routeDelay({realTime:true,endTime:'2026-12-09T17:55:00Z',scheduledEndTime:'2026-12-09T17:49:00Z'}),6));
