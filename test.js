@@ -12,3 +12,11 @@ test('route retains walking alternative',()=>a.equal(c.routes({direct:[{legs:[{m
 test('route tolerates empty response',()=>a.deepEqual(c.routes({}),[]));
 test('route invalid times remain unknown',()=>a.equal(c.routeDelay({realTime:true,endTime:'bad'}),null));
 test('route arrival delay',()=>a.equal(c.routeDelay({realTime:true,endTime:'2026-12-09T17:55:00Z',scheduledEndTime:'2026-12-09T17:49:00Z'}),6));
+
+test('favorites persist and reject invalid entries',()=>{a.deepEqual(c.readFavorites('[{"from":"a","fromName":"A","to":"b","toName":"B"},null,{"from":3}]'),[{from:'a',fromName:'A',to:'b',toName:'B',direction:''}])});
+test('corrupted favorites safe',()=>a.deepEqual(c.readFavorites('bad'),[]));
+test('favorite deduplication',()=>{const f={from:'a',fromName:'A',to:'b',toName:'B',direction:''};a.equal(c.toggleFavorite([f],f).length,0)});
+test('favorite adds route',()=>a.equal(c.toggleFavorite([],{from:'a',fromName:'A'}).length,1));
+test('countdown no negative minutes',()=>a.equal(c.countdown(1,2),0));
+test('countdown rounds up',()=>a.equal(c.countdown(61000,0),2));
+test('expired or offline live data is invalid',()=>{a.equal(c.fresh(100,120101,true),false);a.equal(c.fresh(100,101,false),false);a.equal(c.fresh(100,101,true),true)});

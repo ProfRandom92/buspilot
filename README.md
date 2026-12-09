@@ -5,3 +5,5 @@ Mobile-first open-source transit departure board and map. Live predictions via T
 BP-004: Positions interpolate by distance along encoded route geometries; fallback is explicitly marked as straight-line estimation. No GPS.
 
 BP-005: Transitous itinerary search with stop selection, leg details, intermediate stops, transfer counts, arrival forecasts and walking alternatives. Exact stops are preferred by setting pre/post transit access time to zero.
+
+BP-006: Favorites stored locally on the device; PWA installation and offline static shell. Live API requests are never cached by the service worker and expired projections are cleared after 120 seconds.
