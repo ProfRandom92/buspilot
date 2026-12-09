@@ -1,2 +1,3 @@
-# buspilot
-Open source mobile transit map and departure board
+# BusPilot
+
+Mobile-first open-source transit departure board and map. Live predictions via Transitous; vehicle positions estimated from segment times, not GPS. MapLibre GL JS 4.7.1, OSM and optional Esri imagery. Map region currently fixed to Pfungstadt–Eberstadt. No tracking or API keys. Run `node --test test.js`; deploy with Vercel. Source MIT. See THIRD_PARTY.md. Inspired by Bimba, Catenary and Omniviv; no source or assets copied from those apps. This is a 1.0 release candidate, not full journey planning.
